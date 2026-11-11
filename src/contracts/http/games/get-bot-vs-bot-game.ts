@@ -1,5 +1,5 @@
-import type { GameForVisibility } from '@classicalmoser/prevail-rules/domain';
-import { legalAuthoritativeGameSchema } from '@classicalmoser/prevail-rules/domain';
+import type { Game } from '@classicalmoser/prevail-rules/domain';
+import { gameSchema } from '@classicalmoser/prevail-rules/domain';
 import type { EmptyObject, GameWsParams, GetRoute } from '@domain';
 import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
 
@@ -9,11 +9,7 @@ import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
  * Unknown game, including one that is not bot-vs-bot, is 404.
  * A caller who did not create it is 403.
  */
-const getBotVsBotGameContract: GetRoute<
-  GameWsParams,
-  EmptyObject,
-  GameForVisibility<'authoritative'>
-> = {
+const getBotVsBotGameContract: GetRoute<GameWsParams, EmptyObject, Game> = {
   path: '/games/bot-vs-bot/id/:gameId',
   auth: {
     authRequired: true,
@@ -23,7 +19,7 @@ const getBotVsBotGameContract: GetRoute<
   validators: {
     params: gameWsParamsSchema,
     query: emptyObjectSchema,
-    data: legalAuthoritativeGameSchema,
+    data: gameSchema,
   },
 };
 

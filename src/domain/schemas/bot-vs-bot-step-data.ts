@@ -1,9 +1,9 @@
 import type {
-  GameForVisibility,
+  Game,
   PlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
 import {
-  legalAuthoritativeGameSchema,
+  gameSchema,
   playerChoiceEventSchema,
 } from '@classicalmoser/prevail-rules/domain';
 import type { AssertExact } from '@domain/utils';
@@ -27,17 +27,17 @@ type BotVsBotStepData =
   | {
       status: 'awaitingChoice';
       choice: PlayerChoiceEvent;
-      game: GameForVisibility<'authoritative'>;
+      game: Game;
     }
   | {
       status: 'gameOver';
       choice: PlayerChoiceEvent | null;
-      game: GameForVisibility<'authoritative'>;
+      game: Game;
     }
   | {
       status: 'stuck';
       choice: null;
-      game: GameForVisibility<'authoritative'>;
+      game: Game;
     };
 
 const botVsBotStepDataSchemaObject = z.discriminatedUnion('status', [
@@ -45,21 +45,21 @@ const botVsBotStepDataSchemaObject = z.discriminatedUnion('status', [
     .object({
       status: z.literal('awaitingChoice'),
       choice: playerChoiceEventSchema,
-      game: legalAuthoritativeGameSchema,
+      game: gameSchema,
     })
     .strict(),
   z
     .object({
       status: z.literal('gameOver'),
       choice: playerChoiceEventSchema.nullable(),
-      game: legalAuthoritativeGameSchema,
+      game: gameSchema,
     })
     .strict(),
   z
     .object({
       status: z.literal('stuck'),
       choice: z.null(),
-      game: legalAuthoritativeGameSchema,
+      game: gameSchema,
     })
     .strict(),
 ]);

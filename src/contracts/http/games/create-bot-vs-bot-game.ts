@@ -1,5 +1,5 @@
-import type { GameForVisibility } from '@classicalmoser/prevail-rules/domain';
-import { legalAuthoritativeGameSchema } from '@classicalmoser/prevail-rules/domain';
+import type { Game } from '@classicalmoser/prevail-rules/domain';
+import { gameSchema } from '@classicalmoser/prevail-rules/domain';
 import type {
   CreateBotVsBotGameBody,
   CreatedPostRoute,
@@ -16,7 +16,7 @@ const createBotVsBotGameContract: CreatedPostRoute<
   EmptyObject,
   EmptyObject,
   CreateBotVsBotGameBody,
-  GameForVisibility<'authoritative'>
+  Game
 > = {
   path: '/games/bot-vs-bot',
   auth: {
@@ -29,7 +29,7 @@ const createBotVsBotGameContract: CreatedPostRoute<
     params: emptyObjectSchema,
     query: emptyObjectSchema,
     body: createBotVsBotGameBodySchema,
-    data: legalAuthoritativeGameSchema,
+    data: gameSchema,
   },
 };
 

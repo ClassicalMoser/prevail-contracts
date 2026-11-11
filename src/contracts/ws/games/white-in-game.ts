@@ -1,7 +1,7 @@
 import type {
   FailValidationResult,
   GameEffectEvent,
-  GameForVisibility,
+  WhiteSeenGameState,
   PlayerChoiceEvent,
   ProjectedPlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
@@ -10,7 +10,7 @@ import {
   gameEffectEventSchema,
   playerChoiceEventSchema,
   projectedPlayerChoiceEventSchema,
-  legalWhiteSeenGameSchema,
+  whiteSeenGameStateSchema,
 } from '@classicalmoser/prevail-rules/domain';
 import type { GameWsParams, InGameSeatContract } from '@domain';
 import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
@@ -26,7 +26,7 @@ const whiteInGameWsContract: InGameSeatContract<
   PlayerChoiceEvent,
   ProjectedPlayerChoiceEvent,
   GameEffectEvent,
-  GameForVisibility<'whiteSeen'>,
+  WhiteSeenGameState,
   FailValidationResult
 > = {
   path: '/ws/games/id/:gameId/white',
@@ -44,7 +44,7 @@ const whiteInGameWsContract: InGameSeatContract<
     outbound: {
       playerChoice: projectedPlayerChoiceEventSchema,
       gameEffect: gameEffectEventSchema,
-      gameSnapshot: legalWhiteSeenGameSchema,
+      gameSnapshot: whiteSeenGameStateSchema,
       choiceRejected: failValidationResultSchema,
     },
   },

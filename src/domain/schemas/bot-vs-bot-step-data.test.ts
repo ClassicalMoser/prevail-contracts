@@ -1,10 +1,13 @@
-import { createEmptyGameState } from '@classicalmoser/prevail-rules/domain';
+import {
+  createEmptyGameState,
+  legalGameSchema,
+} from '@classicalmoser/prevail-rules/domain';
 import {
   blackMiniStarterArmy,
   whiteMiniStarterArmy,
 } from '@classicalmoser/prevail-rules/sampleValues';
 import type {
-  GameForVisibility,
+  Game,
   PlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
 import { botVsBotStepDataSchema } from './bot-vs-bot-step-data';
@@ -14,12 +17,11 @@ const playerId = '22222222-2222-4222-8222-222222222222';
 const choice: PlayerChoiceEvent = {
   eventType: 'playerChoice',
   choiceType: 'doneIssuingCommands',
-  eventNumber: 0,
   player: 'white',
 };
 
 // A mini game each side entered with an army mini allows.
-function authoritativeGame(): GameForVisibility<'authoritative'> {
+function authoritativeGame(): Game {
   return {
     blackArmy: blackMiniStarterArmy,
     blackPlayer: playerId,
@@ -96,39 +98,6 @@ describe('bot-vs-bot step data', () => {
     expect(played.error?.issues[0]?.path).toStrictEqual(['choice']);
   });
 
-  it(
-    'rejects a game whose army the mode does not allow',
-    { timeout: 5000 },
-    () => {
-      expect.hasAssertions();
-
-      // White came to a mini game with no units and no cards.
-      const game = {
-        ...authoritativeGame(),
-        whiteArmy: { ...whiteMiniStarterArmy, units: [], commandCards: [] },
-      };
-
-      const result = botVsBotStepDataSchema.safeParse({
-        status: 'stuck',
-        choice: null,
-        game,
-      });
-
-      expect(result.error?.issues).toMatchObject([
-        {
-          message:
-            'Mini armies must have a total morale value of 10 or greater.',
-          path: ['game', 'whiteArmy', 'units'],
-        },
-        {
-          message:
-            'Mini armies must have exactly 2 command cards for each initiative.',
-          path: ['game', 'whiteArmy', 'commandCards'],
-        },
-      ]);
-    },
-  );
-
   it('rejects an unknown status', { timeout: 5000 }, () => {
     expect.hasAssertions();
 
@@ -141,4 +110,34 @@ describe('bot-vs-bot step data', () => {
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.path).toStrictEqual(['status']);
   });
+
+  it(
+    'rejects a game whose army the mode does not allow',
+    { timeout: 5000 },
+    () => {
+      expect.hasAssertions();
+
+      // White came to a mini game with no units and no cards.
+      const game = {
+        ...authoritativeGame(),
+        whiteArmy: { ...whiteMiniStarterArmy, units: [], commandCards: [] },
+      };
+
+      // Mode legality is the validation layer's check; the contract is structural.
+      const result = legalGameSchema.safeParse(game);
+
+      expect(result.error?.issues).toMatchObject([
+        {
+          message:
+            'Mini armies must have a total morale value of 10 or greater.',
+          path: ['whiteArmy', 'units'],
+        },
+        {
+          message:
+            'Mini armies must have exactly 2 command cards for each initiative.',
+          path: ['whiteArmy', 'commandCards'],
+        },
+      ]);
+    },
+  );
 });

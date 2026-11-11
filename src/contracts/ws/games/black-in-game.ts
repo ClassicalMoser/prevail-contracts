@@ -1,12 +1,12 @@
 import type {
   FailValidationResult,
   GameEffectEvent,
-  GameForVisibility,
+  BlackSeenGameState,
   PlayerChoiceEvent,
   ProjectedPlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
 import {
-  legalBlackSeenGameSchema,
+  blackSeenGameStateSchema,
   failValidationResultSchema,
   gameEffectEventSchema,
   playerChoiceEventSchema,
@@ -26,7 +26,7 @@ const blackInGameWsContract: InGameSeatContract<
   PlayerChoiceEvent,
   ProjectedPlayerChoiceEvent,
   GameEffectEvent,
-  GameForVisibility<'blackSeen'>,
+  BlackSeenGameState,
   FailValidationResult
 > = {
   path: '/ws/games/id/:gameId/black',
@@ -44,7 +44,7 @@ const blackInGameWsContract: InGameSeatContract<
     outbound: {
       playerChoice: projectedPlayerChoiceEventSchema,
       gameEffect: gameEffectEventSchema,
-      gameSnapshot: legalBlackSeenGameSchema,
+      gameSnapshot: blackSeenGameStateSchema,
       choiceRejected: failValidationResultSchema,
     },
   },
