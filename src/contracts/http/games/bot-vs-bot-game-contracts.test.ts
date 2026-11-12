@@ -1,57 +1,80 @@
-import { emptyObjectSchema } from '@domain';
+import { createEmptyGameState } from '@classicalmoser/prevail-rules/domain';
+import { whiteInGameWsContract } from '@contracts/ws/games/white-in-game';
+import { botVsBotInGameWsContract } from '@contracts/ws/games/bot-vs-bot-in-game';
+import { gameWsContracts } from '@contracts/ws/games/game-ws-contracts';
+import { uuidSchema } from '@domain';
 import { createBotVsBotGameContract } from './create-bot-vs-bot-game';
+import { createVsBotGameContract } from './create-vs-bot-game';
 import { gameContracts } from './game-contracts';
-import { getBotVsBotGameContract } from './get-bot-vs-bot-game';
-import { stepBotVsBotGameContract } from './step-bot-vs-bot-game';
 
 describe('bot-vs-bot game contracts', () => {
+  it('registers create beside vs-bot', { timeout: 5000 }, () => {
+    expect.hasAssertions();
+
+    expect(gameContracts.map((contract) => contract.path)).toStrictEqual([
+      '/games/vs-bot',
+      '/games/bot-vs-bot',
+    ]);
+  });
+
   it(
-    'registers create, refresh, and step beside vs-bot',
+    'creates with 201 and returns the game id, as vs-bot does',
     { timeout: 5000 },
     () => {
       expect.hasAssertions();
 
-      expect(gameContracts.map((contract) => contract.path)).toStrictEqual([
-        '/games/vs-bot',
-        '/games/bot-vs-bot',
-        '/games/bot-vs-bot/id/:gameId',
-        '/games/bot-vs-bot/id/:gameId/step',
+      expect(createBotVsBotGameContract.successStatus).toBe(201);
+      expect(createBotVsBotGameContract.validators.data).toBe(uuidSchema);
+      expect(createVsBotGameContract.validators.data).toBe(uuidSchema);
+    },
+  );
+
+  it(
+    'registers the bot-vs-bot socket beside the seats',
+    { timeout: 5000 },
+    () => {
+      expect.hasAssertions();
+
+      expect(gameWsContracts.map((contract) => contract.path)).toStrictEqual([
+        '/ws/games/id/:gameId/white',
+        '/ws/games/id/:gameId/black',
+        '/ws/games/id/:gameId/bot-vs-bot',
       ]);
     },
   );
 
   it(
-    'creates with 201, refreshes with GET, and steps an empty body',
-    {
-      timeout: 5000,
-    },
-    () => {
-      expect.hasAssertions();
-
-      expect(createBotVsBotGameContract.successStatus).toBe(201);
-      expect(getBotVsBotGameContract.method).toBe('GET');
-      expect(stepBotVsBotGameContract.method).toBe('POST');
-      expect(stepBotVsBotGameContract.successStatus).toBe(200);
-      expect(stepBotVsBotGameContract.validators.body).toBe(emptyObjectSchema);
-    },
-  );
-
-  it(
-    'requires game:play on create, refresh, and step',
+    'snapshots the authoritative game state, which a seat cannot accept',
     { timeout: 5000 },
     () => {
       expect.hasAssertions();
 
-      for (const contract of [
-        createBotVsBotGameContract,
-        getBotVsBotGameContract,
-        stepBotVsBotGameContract,
-      ]) {
-        expect(contract.auth).toStrictEqual({
-          authRequired: true,
-          permissionsRequired: ['game:play'],
-        });
-      }
+      const state = createEmptyGameState('mini');
+
+      expect(state.visibility).toBe('authoritative');
+      expect(
+        botVsBotInGameWsContract.validators.outbound.gameSnapshot.safeParse(
+          state,
+        ).success,
+      ).toBe(true);
+      expect(
+        whiteInGameWsContract.validators.outbound.gameSnapshot.safeParse(state)
+          .success,
+      ).toBe(false);
     },
   );
+
+  it('requires game:play on create and the socket', { timeout: 5000 }, () => {
+    expect.hasAssertions();
+
+    for (const contract of [
+      createBotVsBotGameContract,
+      botVsBotInGameWsContract,
+    ]) {
+      expect(contract.auth).toStrictEqual({
+        authRequired: true,
+        permissionsRequired: ['game:play'],
+      });
+    }
+  });
 });

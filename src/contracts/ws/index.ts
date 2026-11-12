@@ -1,5 +1,6 @@
 export {
   blackInGameWsContract,
+  botVsBotInGameWsContract,
   gameWsContracts,
   whiteInGameWsContract,
 } from './games';

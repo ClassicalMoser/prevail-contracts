@@ -26,7 +26,6 @@ export type {
 } from './route-definitions';
 export type {
   ArmyWriteBody,
-  BotVsBotStepData,
   CardListItem,
   CreateBotVsBotGameBody,
   CreateVsBotGameBody,
@@ -41,6 +40,16 @@ export type {
   QueryByIdsBody,
 } from './utils';
 export type {
+  InGameBotVsBotContract,
+  InGameBotVsBotContractValidators,
+  InGameBotVsBotInboundMessage,
+  InGameBotVsBotInboundOf,
+  InGameBotVsBotInboundType,
+  InGameBotVsBotInboundValidators,
+  InGameBotVsBotOutboundMessage,
+  InGameBotVsBotOutboundOf,
+  InGameBotVsBotOutboundType,
+  InGameBotVsBotOutboundValidators,
   InGameSeatContract,
   InGameSeatContractValidators,
   InGameSeatInboundMessage,
@@ -58,7 +67,6 @@ export type {
 export { PERMISSIONS, PLAYER_ROLE, SUPER_ADMIN_ROLE } from './auth';
 export {
   armyWriteBodySchema,
-  botVsBotStepDataSchema,
   cardListItemSchema,
   createBotVsBotGameBodySchema,
   createVsBotGameBodySchema,

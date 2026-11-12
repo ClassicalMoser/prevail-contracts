@@ -12,7 +12,6 @@ export {
   deleteEmptyUnitCardsContract,
   getAllCommandCardsContract,
   getAllUnitCardsContract,
-  getBotVsBotGameContract,
   getCommandCardByIdContract,
   getCommandCardsByIdsContract,
   getCurrentCommandCardsContract,
@@ -24,13 +23,13 @@ export {
   httpContracts,
   previewCommandCardContract,
   previewUnitCardContract,
-  stepBotVsBotGameContract,
   updateCommandCardCertificationsContract,
   updateOwnedArmyContract,
   updateUnitCardCertificationsContract,
 } from './http';
 export {
   blackInGameWsContract,
+  botVsBotInGameWsContract,
   gameWsContracts,
   whiteInGameWsContract,
   wsContracts,

@@ -1,22 +1,24 @@
-import type { Game } from '@classicalmoser/prevail-rules/domain';
-import { gameSchema } from '@classicalmoser/prevail-rules/domain';
 import type {
   CreateBotVsBotGameBody,
   CreatedPostRoute,
   EmptyObject,
 } from '@domain';
-import { createBotVsBotGameBodySchema, emptyObjectSchema } from '@domain';
+import {
+  createBotVsBotGameBodySchema,
+  emptyObjectSchema,
+  uuidSchema,
+} from '@domain';
 
 /**
  * Creates a bot-vs-bot game for the authenticated player.
- * Returns the authoritative opening game. No choice has been played.
+ * Returns the new game id — connect via the bot-vs-bot game WebSocket.
  * Both army ids must be owned by the caller; that check stays in the use case.
  */
 const createBotVsBotGameContract: CreatedPostRoute<
   EmptyObject,
   EmptyObject,
   CreateBotVsBotGameBody,
-  Game
+  string
 > = {
   path: '/games/bot-vs-bot',
   auth: {
@@ -29,7 +31,7 @@ const createBotVsBotGameContract: CreatedPostRoute<
     params: emptyObjectSchema,
     query: emptyObjectSchema,
     body: createBotVsBotGameBodySchema,
-    data: gameSchema,
+    data: uuidSchema,
   },
 };
 

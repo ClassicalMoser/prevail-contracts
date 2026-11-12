@@ -32,7 +32,5 @@ export {
   createBotVsBotGameContract,
   createVsBotGameContract,
   gameContracts,
-  getBotVsBotGameContract,
-  stepBotVsBotGameContract,
 } from './games';
 export { httpContracts } from './http-contracts';
