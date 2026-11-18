@@ -1,3 +1,4 @@
+import type { OpponentConnection } from '@domain/schemas';
 import type { z } from 'zod';
 
 /** Discriminated outbound message types for an in-game seat WebSocket. */
@@ -6,7 +7,8 @@ type InGameSeatOutboundType =
   | 'gameEffect'
   | 'gameSnapshot'
   | 'gameRecord'
-  | 'choiceRejected';
+  | 'choiceRejected'
+  | 'opponentConnection';
 
 /**
  * Outbound envelope for seated clients.
@@ -17,6 +19,9 @@ type InGameSeatOutboundType =
  * seat's view (opening state, every event so far, current state, no armies),
  * so a reload keeps the board and the log.
  * Rejected submit: `choiceRejected` to the submitter only.
+ * SKETCH (see PVP-SKETCH.md): `opponentConnection` in a live PvP game, when
+ * the other player connects or drops, with when an absent player forfeits.
+ * A bot never drops, so vs-bot games never send it.
  */
 type InGameSeatOutboundMessage<
   TPlayerChoice,
@@ -29,7 +34,8 @@ type InGameSeatOutboundMessage<
   | { type: 'gameEffect'; payload: TGameEffect }
   | { type: 'gameSnapshot'; payload: TGameSnapshot }
   | { type: 'gameRecord'; payload: TGameRecord }
-  | { type: 'choiceRejected'; payload: TChoiceRejected };
+  | { type: 'choiceRejected'; payload: TChoiceRejected }
+  | { type: 'opponentConnection'; payload: OpponentConnection };
 
 /** Zod validators for each outbound envelope variant. */
 interface InGameSeatOutboundValidators<
@@ -44,6 +50,8 @@ interface InGameSeatOutboundValidators<
   gameSnapshot: z.ZodSchema<TGameSnapshot>;
   gameRecord: z.ZodSchema<TGameRecord>;
   choiceRejected: z.ZodSchema<TChoiceRejected>;
+  /** SKETCH (see PVP-SKETCH.md): the other player's presence, live PvP only. */
+  opponentConnection: z.ZodSchema<OpponentConnection>;
 }
 
 export type {

@@ -15,7 +15,11 @@ import {
   projectedPlayerChoiceEventSchema,
 } from '@classicalmoser/prevail-rules/domain';
 import type { GameWsParams, InGameSeatContract } from '@domain';
-import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
+import {
+  emptyObjectSchema,
+  gameWsParamsSchema,
+  opponentConnectionSchema,
+} from '@domain';
 
 /**
  * Black-seat in-game WebSocket.
@@ -51,6 +55,8 @@ const blackInGameWsContract: InGameSeatContract<
       gameSnapshot: blackSeenGameStateSchema,
       gameRecord: blackSeenProjectedGameSchema,
       choiceRejected: failValidationResultSchema,
+      // SKETCH (see PVP-SKETCH.md): live PvP only.
+      opponentConnection: opponentConnectionSchema,
     },
   },
 };

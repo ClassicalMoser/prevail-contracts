@@ -33,5 +33,20 @@ export {
   createVsBotGameContract,
   gameContracts,
   getGameReplayContract,
+  getMyPvpGamesContract,
+  getSeatGameRecordContract,
+  getSeatGameEventsContract,
+  submitPvpChoiceContract,
+  resignPvpGameContract,
 } from './games';
+// SKETCH (see PVP-SKETCH.md): player-vs-player challenges.
+export {
+  acceptChallengeContract,
+  challengeContracts,
+  createChallengeContract,
+  declineChallengeContract,
+  getMyChallengesContract,
+  getOpenChallengesContract,
+  withdrawChallengeContract,
+} from './challenges';
 export { httpContracts } from './http-contracts';

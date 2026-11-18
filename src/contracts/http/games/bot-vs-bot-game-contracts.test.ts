@@ -15,6 +15,12 @@ describe('bot-vs-bot game contracts', () => {
       '/games/vs-bot',
       '/games/bot-vs-bot',
       '/games/id/:gameId/replay',
+      // SKETCH (see PVP-SKETCH.md): player-vs-player games.
+      '/games/mine',
+      '/games/id/:gameId/record',
+      '/games/id/:gameId/events',
+      '/games/id/:gameId/choices',
+      '/games/id/:gameId/resign',
     ]);
   });
 
