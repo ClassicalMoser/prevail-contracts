@@ -5,6 +5,7 @@ type InGameBotVsBotOutboundType =
   | 'playerChoice'
   | 'gameEffect'
   | 'gameSnapshot'
+  | 'eventLog'
   | 'stepRejected';
 
 /**
@@ -14,7 +15,9 @@ type InGameBotVsBotOutboundType =
  * authoritative game.
  *
  * Mid-stream: `playerChoice` / `gameEffect` for local fold, as a seat gets them.
- * Current state / on `requestGameSnapshot`: authoritative `gameSnapshot`.
+ * Current state / on `requestGameSnapshot`: authoritative `gameSnapshot`,
+ * then `eventLog`: every event so far, oldest first.
+ * Together they restore the board and the log after a reload.
  * `stepRejected`: the step played nothing, because the game is over or the
  * bot had no legal choice. The board is unchanged.
  */
@@ -22,11 +25,13 @@ type InGameBotVsBotOutboundMessage<
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
+  TEventLog,
   TStepRejected,
 > =
   | { type: 'playerChoice'; payload: TPlayerChoice }
   | { type: 'gameEffect'; payload: TGameEffect }
   | { type: 'gameSnapshot'; payload: TGameSnapshot }
+  | { type: 'eventLog'; payload: TEventLog }
   | { type: 'stepRejected'; payload: TStepRejected };
 
 /** Zod validators for each outbound envelope variant. */
@@ -34,11 +39,13 @@ interface InGameBotVsBotOutboundValidators<
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
+  TEventLog,
   TStepRejected,
 > {
   playerChoice: z.ZodSchema<TPlayerChoice>;
   gameEffect: z.ZodSchema<TGameEffect>;
   gameSnapshot: z.ZodSchema<TGameSnapshot>;
+  eventLog: z.ZodSchema<TEventLog>;
   stepRejected: z.ZodSchema<TStepRejected>;
 }
 

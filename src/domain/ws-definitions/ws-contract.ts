@@ -10,6 +10,7 @@ type WsContract =
       unknown,
       unknown,
       unknown,
+      unknown,
       unknown
     >
   | InGameSeatContract<
@@ -19,10 +20,12 @@ type WsContract =
       unknown,
       unknown,
       unknown,
+      unknown,
       unknown
     >
   | InGameBotVsBotContract<
       Record<string, unknown>,
+      unknown,
       unknown,
       unknown,
       unknown,

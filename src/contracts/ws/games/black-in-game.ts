@@ -3,6 +3,7 @@ import type {
   GameEffectEvent,
   BlackSeenGameState,
   PlayerChoiceEvent,
+  ProjectedEvent,
   ProjectedPlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
 import {
@@ -10,15 +11,17 @@ import {
   failValidationResultSchema,
   gameEffectEventSchema,
   playerChoiceEventSchema,
+  projectedEventSchema,
   projectedPlayerChoiceEventSchema,
 } from '@classicalmoser/prevail-rules/domain';
 import type { GameWsParams, InGameSeatContract } from '@domain';
 import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
+import { z } from 'zod';
 
 /**
  * Black-seat in-game WebSocket.
  * Inbound: playerChoice, requestGameSnapshot.
- * Outbound: projected events + current game snapshots + rejections.
+ * Outbound: projected events + current game snapshots + the projected event log + rejections.
  */
 const blackInGameWsContract: InGameSeatContract<
   'black',
@@ -27,6 +30,7 @@ const blackInGameWsContract: InGameSeatContract<
   ProjectedPlayerChoiceEvent,
   GameEffectEvent,
   BlackSeenGameState,
+  readonly ProjectedEvent[],
   FailValidationResult
 > = {
   path: '/ws/games/id/:gameId/black',
@@ -45,6 +49,7 @@ const blackInGameWsContract: InGameSeatContract<
       playerChoice: projectedPlayerChoiceEventSchema,
       gameEffect: gameEffectEventSchema,
       gameSnapshot: blackSeenGameStateSchema,
+      eventLog: z.array(projectedEventSchema).readonly(),
       choiceRejected: failValidationResultSchema,
     },
   },
