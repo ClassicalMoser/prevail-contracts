@@ -8,8 +8,13 @@ import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
  * order, and the final state, with every card in view.
  * Replaying the events from `createInitialGameState` with the game's armies
  * and mode rebuilds every state the game passed through.
- * A game still in play is not served: its hands are still secret.
- * Unknown game is 404.
+ * Any finished game is served to anyone with game:play: played games are
+ * public, and hold nothing personal.
+ * A game still in play is 409 ("The game is not over"): its hands are still
+ * secret. A game is over once `gameState.winner` is set.
+ * Unknown game is 404. Games live in server memory only, and are dropped
+ * 10 minutes after their last socket closes with no activity, so a finished
+ * game is replayable until then and 404 after.
  */
 const getGameReplayContract: GetRoute<GameWsParams, EmptyObject, Game> = {
   path: '/games/id/:gameId/replay',
