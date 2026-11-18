@@ -12,8 +12,8 @@ import type {
 /**
  * Runtime validators for an in-game seat WebSocket connection.
  *
- * Inbound: `playerChoice` and `requestGameSnapshot`.
- * Outbound: projected `playerChoice` / `gameEffect`, `gameSnapshot`, `eventLog`, `choiceRejected`.
+ * Inbound: `playerChoice`, `requestGameSnapshot` and `requestGameRecord`.
+ * Outbound: projected `playerChoice` / `gameEffect`, `gameSnapshot`, `gameRecord`, `choiceRejected`.
  */
 interface InGameSeatContractValidators<
   TParams extends Record<string, unknown>,
@@ -21,7 +21,7 @@ interface InGameSeatContractValidators<
   TOutboundPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TChoiceRejected,
 > {
   /** Validates connection path parameters. */
@@ -33,7 +33,7 @@ interface InGameSeatContractValidators<
     TOutboundPlayerChoice,
     TGameEffect,
     TGameSnapshot,
-    TEventLog,
+    TGameRecord,
     TChoiceRejected
   >;
 }
@@ -51,7 +51,7 @@ interface InGameSeatContract<
   TOutboundPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TChoiceRejected,
 > {
   /** Connection path, e.g. `/ws/games/id/:gameId/white`. */
@@ -66,7 +66,7 @@ interface InGameSeatContract<
     TOutboundPlayerChoice,
     TGameEffect,
     TGameSnapshot,
-    TEventLog,
+    TGameRecord,
     TChoiceRejected
   >;
 }
@@ -95,14 +95,14 @@ type InGameSeatOutboundOf<C> =
     infer TOutboundPlayerChoice,
     infer TGameEffect,
     infer TGameSnapshot,
-    infer TEventLog,
+    infer TGameRecord,
     infer TChoiceRejected
   >
     ? InGameSeatOutboundMessage<
         TOutboundPlayerChoice,
         TGameEffect,
         TGameSnapshot,
-        TEventLog,
+        TGameRecord,
         TChoiceRejected
       >
     : never;

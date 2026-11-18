@@ -12,15 +12,15 @@ import type {
 /**
  * Runtime validators for a bot-vs-bot game WebSocket connection.
  *
- * Inbound: `step` and `requestGameSnapshot`.
- * Outbound: `playerChoice` / `gameEffect`, `gameSnapshot`, `eventLog`, `stepRejected`.
+ * Inbound: `step`, `requestGameSnapshot` and `requestGameRecord`.
+ * Outbound: `playerChoice` / `gameEffect`, `gameSnapshot`, `gameRecord`, `stepRejected`.
  */
 interface InGameBotVsBotContractValidators<
   TParams extends Record<string, unknown>,
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TStepRejected,
 > {
   /** Validates connection path parameters. */
@@ -32,7 +32,7 @@ interface InGameBotVsBotContractValidators<
     TPlayerChoice,
     TGameEffect,
     TGameSnapshot,
-    TEventLog,
+    TGameRecord,
     TStepRejected
   >;
 }
@@ -48,7 +48,7 @@ interface InGameBotVsBotContract<
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TStepRejected,
 > {
   /** Connection path, e.g. `/ws/games/id/:gameId/bot-vs-bot`. */
@@ -60,7 +60,7 @@ interface InGameBotVsBotContract<
     TPlayerChoice,
     TGameEffect,
     TGameSnapshot,
-    TEventLog,
+    TGameRecord,
     TStepRejected
   >;
 }
@@ -85,14 +85,14 @@ type InGameBotVsBotOutboundOf<C> =
     infer TPlayerChoice,
     infer TGameEffect,
     infer TGameSnapshot,
-    infer TEventLog,
+    infer TGameRecord,
     infer TStepRejected
   >
     ? InGameBotVsBotOutboundMessage<
         TPlayerChoice,
         TGameEffect,
         TGameSnapshot,
-        TEventLog,
+        TGameRecord,
         TStepRejected
       >
     : never;

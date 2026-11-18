@@ -2,26 +2,25 @@ import type {
   FailValidationResult,
   GameEffectEvent,
   WhiteSeenGameState,
+  WhiteSeenProjectedGame,
   PlayerChoiceEvent,
-  ProjectedEvent,
   ProjectedPlayerChoiceEvent,
 } from '@classicalmoser/prevail-rules/domain';
 import {
   failValidationResultSchema,
   gameEffectEventSchema,
   playerChoiceEventSchema,
-  projectedEventSchema,
   projectedPlayerChoiceEventSchema,
   whiteSeenGameStateSchema,
+  whiteSeenProjectedGameSchema,
 } from '@classicalmoser/prevail-rules/domain';
 import type { GameWsParams, InGameSeatContract } from '@domain';
 import { emptyObjectSchema, gameWsParamsSchema } from '@domain';
-import { z } from 'zod';
 
 /**
  * White-seat in-game WebSocket.
- * Inbound: playerChoice, requestGameSnapshot.
- * Outbound: projected events + current game snapshots + the projected event log + rejections.
+ * Inbound: playerChoice, requestGameSnapshot, requestGameRecord.
+ * Outbound: projected events + current game snapshots + the game record in the seat's view + rejections.
  */
 const whiteInGameWsContract: InGameSeatContract<
   'white',
@@ -30,7 +29,7 @@ const whiteInGameWsContract: InGameSeatContract<
   ProjectedPlayerChoiceEvent,
   GameEffectEvent,
   WhiteSeenGameState,
-  readonly ProjectedEvent[],
+  WhiteSeenProjectedGame,
   FailValidationResult
 > = {
   path: '/ws/games/id/:gameId/white',
@@ -44,12 +43,13 @@ const whiteInGameWsContract: InGameSeatContract<
     inbound: {
       playerChoice: playerChoiceEventSchema,
       requestGameSnapshot: emptyObjectSchema,
+      requestGameRecord: emptyObjectSchema,
     },
     outbound: {
       playerChoice: projectedPlayerChoiceEventSchema,
       gameEffect: gameEffectEventSchema,
       gameSnapshot: whiteSeenGameStateSchema,
-      eventLog: z.array(projectedEventSchema).readonly(),
+      gameRecord: whiteSeenProjectedGameSchema,
       choiceRejected: failValidationResultSchema,
     },
   },

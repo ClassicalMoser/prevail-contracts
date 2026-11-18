@@ -14,6 +14,7 @@ describe('bot-vs-bot game contracts', () => {
     expect(gameContracts.map((contract) => contract.path)).toStrictEqual([
       '/games/vs-bot',
       '/games/bot-vs-bot',
+      '/games/id/:gameId/replay',
     ]);
   });
 

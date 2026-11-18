@@ -86,6 +86,7 @@ export {
   getAllCommandCardsContract,
   getAllUnitCardsContract,
   getCommandCardByIdContract,
+  getGameReplayContract,
   getCommandCardsByIdsContract,
   getCurrentCommandCardsContract,
   getCurrentUnitCardsContract,

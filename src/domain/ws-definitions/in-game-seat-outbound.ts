@@ -5,29 +5,30 @@ type InGameSeatOutboundType =
   | 'playerChoice'
   | 'gameEffect'
   | 'gameSnapshot'
-  | 'eventLog'
+  | 'gameRecord'
   | 'choiceRejected';
 
 /**
  * Outbound envelope for seated clients.
  *
  * Mid-stream: projected `playerChoice` / `gameEffect` for local fold.
- * Current state / on `requestGameSnapshot`: seat-visible `gameSnapshot` for reconcile,
- * then `eventLog`: every event so far, projected for the seat, oldest first.
- * Together they restore the board and the log after a reload.
+ * On `requestGameSnapshot`: seat-visible `gameSnapshot`, the current state, to catch up.
+ * On connect and on `requestGameRecord`: `gameRecord`, the whole game in the
+ * seat's view (opening state, every event so far, current state, no armies),
+ * so a reload keeps the board and the log.
  * Rejected submit: `choiceRejected` to the submitter only.
  */
 type InGameSeatOutboundMessage<
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TChoiceRejected,
 > =
   | { type: 'playerChoice'; payload: TPlayerChoice }
   | { type: 'gameEffect'; payload: TGameEffect }
   | { type: 'gameSnapshot'; payload: TGameSnapshot }
-  | { type: 'eventLog'; payload: TEventLog }
+  | { type: 'gameRecord'; payload: TGameRecord }
   | { type: 'choiceRejected'; payload: TChoiceRejected };
 
 /** Zod validators for each outbound envelope variant. */
@@ -35,13 +36,13 @@ interface InGameSeatOutboundValidators<
   TPlayerChoice,
   TGameEffect,
   TGameSnapshot,
-  TEventLog,
+  TGameRecord,
   TChoiceRejected,
 > {
   playerChoice: z.ZodSchema<TPlayerChoice>;
   gameEffect: z.ZodSchema<TGameEffect>;
   gameSnapshot: z.ZodSchema<TGameSnapshot>;
-  eventLog: z.ZodSchema<TEventLog>;
+  gameRecord: z.ZodSchema<TGameRecord>;
   choiceRejected: z.ZodSchema<TChoiceRejected>;
 }
 
