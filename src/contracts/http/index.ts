@@ -49,4 +49,10 @@ export {
   getOpenChallengesContract,
   withdrawChallengeContract,
 } from './challenges';
+export {
+  createRoomContract,
+  getOpenRoomsContract,
+  joinRoomContract,
+  roomContracts,
+} from './rooms';
 export { httpContracts } from './http-contracts';
