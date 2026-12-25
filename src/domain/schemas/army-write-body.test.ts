@@ -73,14 +73,15 @@ describe('owned army write body', () => {
     { timeout: 5000 },
     () => {
       expect.hasAssertions();
-      // African Elephants may be fielded at most twice; this asks for three.
+      // North African Elephants may be fielded at most four times; this
+      // asks for five.
       const elephants = tempUnits.find(
-        (unitType) => unitType.name === 'African Elephants',
+        (unitType) => unitType.name === 'North African Elephants',
       );
 
       const result = armyWriteBodySchema.safeParse({
         name: 'First Legion',
-        units: [{ count: 3, unitType: elephants }],
+        units: [{ count: 5, unitType: elephants }],
         commandCards: [],
       });
 

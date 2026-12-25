@@ -8,16 +8,13 @@ importers:
 
   .:
     dependencies:
-      vite-plus:
-        specifier: ^0.1.20
-        version: 0.1.24(@types/node@25.9.9)(@vitest/coverage-v8@4.1.11)(esbuild@0.28.2)(tsx@4.23.15)(typescript@7.0.2)(vite@8.3.2(@types/node@25.9.9)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(yaml@2.9.1)
       zod:
         specifier: 4.6.5
         version: 4.6.5
     devDependencies:
       '@classicalmoser/prevail-rules':
-        specifier: link:../prevail-rules
-        version: link:../prevail-rules
+        specifier: 0.0.1
+        version: 0.0.1
       '@rolldown/binding-darwin-x64':
         specifier: 1.0.0-rc.18
         version: 1.0.0-rc.18
@@ -78,6 +75,9 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+      vite-plus:
+        specifier: ^0.1.20
+        version: 0.1.24(@types/node@25.9.9)(@vitest/coverage-v8@4.1.11)(esbuild@0.28.2)(tsx@4.23.15)(typescript@7.0.2)(vite@8.3.2(@types/node@25.9.9)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))(yaml@2.9.1)
       vitest:
         specifier: 4.1.5
         version: 4.1.5(@types/node@25.9.9)(@vitest/coverage-v8@4.1.11)(vite@8.3.2(@types/node@25.9.9)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
@@ -295,6 +295,9 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@classicalmoser/prevail-rules@0.0.1':
+    resolution: {integrity: sha512-uMNfeQzuaCKu/4IjqRvSYMtRBePepFVtnrmxolzkmcOVGcxHQZUVuewv626dPxvdFxw0Ny/ragvZAm1y72/zhg==}
 
   '@es-joy/jsdoccomment@0.92.0':
     resolution: {integrity: sha512-WivZqV5jPTYDQJgIMp0hTsyQESKYNY6yCJr4b0l84tYtQntkAMkc6zARh2vlRQyeg4aYHPUkCUDpvr2IWAiGpQ==}
@@ -3817,6 +3820,10 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@classicalmoser/prevail-rules@0.0.1':
+    dependencies:
+      zod: 4.6.5
 
   '@es-joy/jsdoccomment@0.92.0':
     dependencies:
